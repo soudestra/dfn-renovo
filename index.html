@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DFN For The Church — Oferta Exclusiva para Membros</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #000000;
+      --orange: #FF450C;
+      --white:  #FFFFFF;
+      --gray1:  #111111;
+      --gray2:  #1A1A1A;
+      --gray3:  #2A2A2A;
+      --muted:  #555555;
+      --light:  #AAAAAA;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Heebo', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLL REVEAL ──────────────────────────────── */
+    .r { opacity: 0; transform: translateY(36px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .r.on { opacity: 1; transform: translateY(0); }
+    .r.d1 { transition-delay: 0.08s; }
+    .r.d2 { transition-delay: 0.18s; }
+    .r.d3 { transition-delay: 0.28s; }
+    .r.d4 { transition-delay: 0.38s; }
+    .r.d5 { transition-delay: 0.50s; }
+
+    /* ─── LAYOUT ─────────────────────────────────────── */
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 48px; width: 100%; }
+    section { padding: 120px 0; position: relative; overflow: hidden; }
+
+    /* ─── COMPONENTES ────────────────────────────────── */
+    .tag {
+      font-weight: 500; font-size: 11px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--orange);
+      display: inline-flex; align-items: center; gap: 10px; margin-bottom: 32px;
+    }
+    .tag::before { content: ''; display: block; width: 20px; height: 1px; background: var(--orange); flex-shrink: 0; }
+
+    .h1 { font-size: clamp(56px, 9vw, 110px); font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; }
+    .h2 { font-size: clamp(40px, 6vw, 76px); font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; }
+    .h3 { font-size: clamp(28px, 4vw, 48px); font-weight: 800; line-height: 1.05; }
+    .lead { font-size: 19px; font-weight: 300; line-height: 1.75; color: var(--light); }
+    .orange { color: var(--orange); }
+
+    /* ─── NAV ────────────────────────────────────────── */
+    nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 200; height: 68px;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 48px;
+      background: rgba(0,0,0,0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-logo { height: 26px; width: auto; }
+    .nav-pill {
+      font-weight: 500; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--orange); border: 1px solid rgba(255,69,12,0.35); padding: 6px 14px;
+    }
+
+    /* ─── HERO ───────────────────────────────────────── */
+    #hero { min-height: 100vh; display: flex; align-items: center; padding-top: 68px; background: var(--black); }
+    .hero-inner { padding: 80px 0 60px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,69,12,0.08); border: 1px solid rgba(255,69,12,0.3);
+      padding: 7px 14px; margin-bottom: 40px;
+    }
+    .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+    .hero-badge-text { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange); }
+    .hero-title { margin-bottom: 36px; font-size: clamp(32px, 5vw, 60px); }
+    .hero-title span { color: var(--orange); }
+    .hero-sub { font-size: 18px; font-weight: 300; color: var(--light); max-width: 560px; line-height: 1.75; margin-bottom: 48px; }
+    .hero-cta-area { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; margin-bottom: 72px; }
+    .hero-scroll { display: flex; align-items: center; gap: 14px; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+    .hero-scroll-bar { width: 48px; height: 1px; background: var(--muted); }
+    .simbolo-deco { position: absolute; opacity: 0.04; pointer-events: none; user-select: none; }
+
+    /* ─── CTA BUTTONS ────────────────────────────────── */
+    .cta {
+      display: inline-block; background: var(--orange); color: var(--white);
+      font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; padding: 18px 44px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .cta:hover { opacity: 0.88; transform: translateY(-2px); }
+    .cta-ghost {
+      display: inline-block; background: transparent; color: var(--light);
+      font-weight: 600; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; padding: 18px 0;
+      border-bottom: 1px solid var(--gray3);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .cta-ghost:hover { color: var(--white); border-color: var(--white); }
+
+    /* ─── STATS ──────────────────────────────────────── */
+    .stats-row { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--gray3); margin-top: 56px; }
+    .stat { padding: 40px 0 40px 32px; border-right: 1px solid var(--gray3); }
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-size: clamp(48px, 7vw, 80px); font-weight: 900; color: var(--orange); line-height: 1; display: block; margin-bottom: 8px; }
+    .stat-lbl { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+    /* ─── ALUMNI ─────────────────────────────────────── */
+    .alumni-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--gray3); margin-top: 56px; }
+    .alumni-card { background: var(--gray2); overflow: hidden; border-top: 2px solid var(--orange); }
+    .alumni-photo { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top; display: block; filter: grayscale(20%); }
+    .alumni-info { padding: 18px 20px 22px; }
+    .alumni-name { font-weight: 700; font-size: 14px; color: var(--white); margin-bottom: 4px; }
+    .alumni-role { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+    /* ─── TESTIMONIALS ───────────────────────────────── */
+    .testimonials-stack { display: flex; flex-direction: column; gap: 2px; margin-top: 56px; }
+    .testimonial { background: var(--gray2); border-left: 3px solid var(--orange); padding: 36px 40px; }
+    .testimonial-text { font-size: 18px; font-weight: 300; font-style: italic; color: var(--white); line-height: 1.75; margin-bottom: 20px; }
+    .testimonial-by { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); }
+
+    /* ─── SEÇÃO REALIDADE ────────────────────────────── */
+    #realidade { background: var(--gray1); }
+    .realidade-title { margin-bottom: 44px; }
+    .realidade-title em { font-style: normal; color: var(--orange); }
+
+    .stats-brasil { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 52px; margin-bottom: 52px; }
+    .stat-brasil { background: var(--black); padding: 40px 32px; border-top: 2px solid var(--gray3); }
+    .stat-brasil-num { font-size: clamp(52px, 8vw, 88px); font-weight: 900; line-height: 1; margin-bottom: 12px; }
+    .stat-brasil-num.red { color: var(--orange); }
+    .stat-brasil-num.dim { color: var(--gray3); }
+    .stat-brasil-label { font-size: 14px; font-weight: 300; color: var(--light); line-height: 1.5; }
+
+    .realidade-body { font-size: 19px; font-weight: 300; color: var(--light); line-height: 1.8; max-width: 680px; }
+    .realidade-highlight { font-size: clamp(22px, 3.5vw, 36px); font-weight: 800; color: var(--white); margin: 44px 0; line-height: 1.2; max-width: 640px; }
+    .realidade-highlight em { font-style: normal; color: var(--orange); }
+
+    /* ─── SEÇÃO PAULO ────────────────────────────────── */
+    #paulo { background: var(--black); }
+    .paulo-inner { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: center; }
+    .paulo-ref { font-size: clamp(80px, 14vw, 160px); font-weight: 900; color: var(--gray2); line-height: 1; letter-spacing: -0.04em; }
+    .paulo-ref span { color: var(--orange); }
+    .paulo-quote { font-size: clamp(22px, 3.5vw, 34px); font-weight: 300; color: var(--white); line-height: 1.5; margin-bottom: 32px; font-style: italic; }
+    .paulo-body { font-size: 17px; font-weight: 300; color: var(--light); line-height: 1.8; }
+    .paulo-body strong { color: var(--white); font-weight: 700; }
+    .paulo-body p + p { margin-top: 20px; }
+
+    /* ─── SEÇÃO CHAMADO ──────────────────────────────── */
+    #chamado { background: var(--orange); padding: 120px 0; }
+    #chamado .tag { color: rgba(0,0,0,0.45); }
+    #chamado .tag::before { background: rgba(0,0,0,0.45); }
+    .chamado-title { font-size: clamp(40px, 6.5vw, 80px); font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; color: var(--black); margin-bottom: 52px; }
+    .chamado-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .chamado-card { background: rgba(0,0,0,0.10); padding: 40px 36px; }
+    .chamado-card-num { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; color: rgba(0,0,0,0.4); margin-bottom: 16px; }
+    .chamado-card-title { font-size: 20px; font-weight: 800; color: var(--black); margin-bottom: 12px; line-height: 1.15; }
+    .chamado-card-text { font-size: 14px; font-weight: 400; color: rgba(0,0,0,0.62); line-height: 1.65; }
+    .chamado-quote { margin-top: 52px; padding-top: 44px; border-top: 1px solid rgba(0,0,0,0.18); font-size: clamp(18px,2.5vw,24px); font-weight: 300; color: var(--black); line-height: 1.6; max-width: 680px; }
+
+    /* ─── SEÇÃO AUTORIDADE ───────────────────────────── */
+    #autoridade { background: var(--gray1); }
+    .block-label { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); margin-bottom: 20px; }
+
+    /* ─── METODOLOGIA ────────────────────────────────── */
+    #metodologia { background: var(--black); }
+    .metodo-quote { font-size: 14px; font-weight: 300; font-style: italic; color: var(--muted); margin-top: 20px; margin-bottom: 8px; }
+    .metodo-lead { font-size: 19px; font-weight: 300; color: var(--light); line-height: 1.75; max-width: 640px; margin-bottom: 52px; margin-top: 12px; }
+    .pilares { list-style: none; border-top: 1px solid var(--gray3); }
+    .pilar { border-bottom: 1px solid var(--gray3); overflow: hidden; }
+    .pilar-header { display: grid; grid-template-columns: 84px 1fr 24px; align-items: center; gap: 20px; padding: 28px 0; cursor: pointer; user-select: none; }
+    .pilar-num { font-size: clamp(36px, 4.5vw, 52px); font-weight: 900; color: var(--gray3); line-height: 1; transition: color 0.25s; }
+    .pilar.open .pilar-num { color: var(--orange); }
+    .pilar-name { font-size: clamp(16px, 2.2vw, 20px); font-weight: 700; color: var(--white); }
+    .pilar-chevron { width: 20px; height: 20px; flex-shrink: 0; transition: transform 0.3s; }
+    .pilar.open .pilar-chevron { transform: rotate(180deg); }
+    .pilar-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .pilar-text { padding: 4px 0 32px 104px; font-size: 16px; font-weight: 300; color: var(--light); line-height: 1.8; max-width: 600px; }
+
+    /* ─── JORNADA DOS CURSOS ──────────────────────────── */
+    #jornada { background: var(--gray1); }
+    .curso-trail { display: flex; align-items: center; margin: 52px 0; overflow-x: auto; padding-bottom: 8px; gap: 0; }
+    .trail-node { display: flex; align-items: center; flex-shrink: 0; }
+    .trail-stage { font-size: 9px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 10px 16px; border: 1px solid var(--gray3); color: var(--muted); white-space: nowrap; }
+    .trail-stage.active { border-color: var(--orange); color: var(--orange); background: rgba(255,69,12,0.06); }
+    .trail-stage.dim { border-color: transparent; color: var(--gray3); }
+    .trail-stage.destination { background: var(--orange); border-color: var(--orange); color: var(--white); font-weight: 800; }
+    .trail-line { width: 32px; height: 1px; background: var(--gray3); flex-shrink: 0; }
+    .trail-arrow { font-size: 10px; color: var(--gray3); flex-shrink: 0; margin: 0 2px; }
+
+    /* Course covers */
+    .curso-cover-area { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; }
+    .curso-cover-area::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 22px 22px; }
+    .cover-watermark { position: absolute; font-size: clamp(64px, 12vw, 140px); font-weight: 900; color: rgba(255,255,255,0.055); line-height: 1; letter-spacing: -0.04em; bottom: -12px; right: -8px; user-select: none; pointer-events: none; }
+    .cover-fase-pill { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 5px 10px; background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.12); align-self: flex-start; position: relative; z-index: 1; }
+    .cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: 0; }
+    .cover-overlay { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+
+    /* Trailer */
+    .trailer-btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; background: transparent; border: 1px solid var(--orange); color: var(--orange); font-family: 'Heebo', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 12px 22px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+    .trailer-btn:hover { background: var(--orange); color: var(--white); }
+
+    /* Pills */
+    .curso-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .curso-pill { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--gray3); padding: 4px 10px; }
+
+    /* Hero card */
+    .curso-hero-card { background: var(--black); overflow: hidden; margin-top: 2px; }
+    .curso-hero-inner { display: grid; grid-template-columns: 2fr 3fr; min-height: 380px; }
+    .curso-hero-inner .curso-cover-area { min-height: 320px; }
+    .curso-info { padding: 48px 52px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+    .curso-info-fase { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); }
+    .curso-info-name { font-size: clamp(28px, 4vw, 44px); font-weight: 900; color: var(--white); line-height: 1; }
+    .curso-info-desc { font-size: 15px; font-weight: 300; color: var(--light); line-height: 1.75; max-width: 380px; }
+
+    /* Aceleração grid */
+    .cursos-aceleracao-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 2px; }
+    .curso-card { background: var(--black); overflow: hidden; display: flex; flex-direction: column; }
+    .curso-card .curso-cover-area { min-height: 220px; }
+    .curso-card-body { padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .curso-card-fase { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); }
+    .curso-card-name { font-size: 26px; font-weight: 900; color: var(--white); line-height: 1; }
+    .curso-card-desc { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.65; }
+
+    /* Prática grid */
+    .cursos-pratica-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 2px; }
+    .pratica-card { background: var(--black); padding: 36px 32px; border-top: 2px solid var(--gray3); }
+    .pratica-card-fase { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
+    .pratica-card-name { font-size: 20px; font-weight: 900; color: var(--white); margin-bottom: 10px; }
+    .pratica-card-desc { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.65; }
+
+    /* ─── SEÇÃO PERFIS ───────────────────────────────── */
+    #perfis { background: var(--gray1); }
+    .perfis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 52px; }
+    .perfil-card { background: var(--black); padding: 40px 36px; border-top: 2px solid var(--gray3); transition: border-color 0.2s; }
+    .perfil-card:hover { border-color: var(--orange); }
+    .perfil-tipo { font-size: 9px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--orange); margin-bottom: 14px; }
+    .perfil-title { font-size: 20px; font-weight: 800; color: var(--white); margin-bottom: 12px; line-height: 1.2; }
+    .perfil-dor { font-size: 14px; font-weight: 300; color: var(--muted); line-height: 1.65; margin-bottom: 16px; font-style: italic; }
+    .perfil-body { font-size: 14px; font-weight: 400; color: var(--light); line-height: 1.65; }
+    .perfil-card.destaque { border-color: var(--orange); background: rgba(255,69,12,0.04); }
+
+    /* ─── SEÇÃO ENTREGAVEIS ──────────────────────────── */
+    #entregaveis { background: var(--black); }
+    .entregavel-intro { font-size: 18px; font-weight: 300; color: var(--light); max-width: 600px; line-height: 1.75; margin-top: 28px; margin-bottom: 56px; }
+    .items-list { list-style: none; margin-bottom: 48px; }
+    .items-list li { display: flex; align-items: flex-start; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--gray3); }
+    .items-list li:last-child { border-bottom: none; }
+    .item-icon { width: 24px; height: 24px; border-radius: 50%; background: var(--orange); flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .item-icon svg { width: 12px; height: 12px; stroke: #fff; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .item-title { font-size: 16px; font-weight: 700; color: var(--white); display: block; margin-bottom: 3px; }
+    .item-sub { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.55; }
+
+    /* Badges row */
+    .badges-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 44px; }
+    .badge { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--light); border: 1px solid var(--gray3); padding: 8px 16px; }
+
+    /* ─── SEÇÃO EXCLUSIVIDADE ────────────────────────── */
+    #exclusivo { background: var(--gray1); }
+    .exclusivo-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 52px; }
+    .exclusivo-col { background: var(--black); padding: 44px 40px; }
+    .exclusivo-col.highlight { background: var(--orange); }
+    .exclusivo-col-label { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; display: block; }
+    .exclusivo-col.highlight .exclusivo-col-label { color: rgba(0,0,0,0.5); }
+    .exclusivo-col-items { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .exclusivo-col-items li { font-size: 15px; font-weight: 300; color: var(--light); display: flex; align-items: flex-start; gap: 12px; }
+    .exclusivo-col.highlight .exclusivo-col-items li { color: rgba(0,0,0,0.75); font-weight: 400; }
+    .excl-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gray3); flex-shrink: 0; margin-top: 9px; }
+    .exclusivo-col.highlight .excl-dot { background: rgba(0,0,0,0.35); }
+
+    /* ─── SEÇÃO INVESTIMENTO ─────────────────────────── */
+    #investimento { background: var(--black); }
+    .inv-context { font-size: 18px; font-weight: 300; color: var(--light); max-width: 580px; line-height: 1.75; margin-top: 28px; margin-bottom: 52px; }
+    .preco-card { background: var(--gray1); border-top: 3px solid var(--orange); padding: 48px 44px; margin-bottom: 2px; }
+    .preco-de { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .preco-riscado { font-size: 24px; font-weight: 300; color: var(--muted); text-decoration: line-through; margin-bottom: 24px; }
+    .preco-por { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+    .preco-valor { font-size: clamp(56px, 9vw, 104px); font-weight: 900; color: var(--white); line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 12px; }
+    .preco-per { font-size: 15px; font-weight: 300; color: var(--muted); margin-bottom: 32px; }
+    .economia { display: inline-block; background: var(--orange); color: var(--white); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 8px 18px; }
+    .formas { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-bottom: 48px; }
+    .forma { background: var(--gray1); padding: 32px 28px; }
+    .forma-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+    .forma-val { font-size: clamp(28px, 4vw, 40px); font-weight: 900; color: var(--white); line-height: 1; margin-bottom: 6px; }
+    .forma-sub { font-size: 13px; font-weight: 300; color: var(--muted); }
+    /* ─── TABELA DE ANCORAGEM ────────────────────────── */
+    .ancora-table { background: var(--gray1); border: 1px solid var(--gray3); margin-bottom: 28px; }
+    .ancora-label { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); padding: 18px 28px; border-bottom: 1px solid var(--gray3); }
+    .ancora-rows { display: flex; flex-direction: column; }
+    .ancora-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; border-bottom: 1px solid var(--gray3); gap: 20px; }
+    .ancora-row:last-child { border-bottom: none; }
+    .ancora-item { font-size: 14px; font-weight: 300; color: var(--light); }
+    .ancora-valor { font-size: 14px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .ancora-excl { color: var(--orange); }
+    .ancora-total { background: var(--gray2); }
+    .ancora-total .ancora-item { font-weight: 700; color: var(--white); font-size: 15px; }
+    .ancora-total .ancora-valor { font-size: 18px; color: var(--white); }
+
+    .garantia-box { background: var(--gray1); border: 1px solid var(--gray3); padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 2px; }
+    .garantia-item { display: flex; align-items: flex-start; gap: 20px; }
+    .garantia-badge { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--orange); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); text-align: center; line-height: 1.2; padding: 8px; }
+    .garantia-title { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+    .garantia-desc { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.6; }
+
+    /* ─── SEÇÃO FECHAMENTO ───────────────────────────── */
+    #fechamento { background: var(--gray1); padding: 140px 0; }
+    .fechamento-title { margin-bottom: 24px; }
+    .fechamento-title span { color: var(--orange); }
+    .fechamento-sub { font-size: 18px; font-weight: 300; color: var(--light); max-width: 520px; line-height: 1.75; margin-bottom: 52px; }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    footer { background: var(--black); border-top: 1px solid var(--gray3); padding: 56px 48px; display: flex; align-items: center; justify-content: space-between; }
+    .footer-logo { height: 20px; width: auto; opacity: 0.5; }
+    .footer-tagline { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 768px) {
+      .wrap { padding: 0 24px; }
+      nav { padding: 0 24px; }
+      section { padding: 80px 0; }
+      .stats-row { grid-template-columns: 1fr; border-top: none; }
+      .stat { border-right: none; border-top: 1px solid var(--gray3); padding-left: 0; }
+      .stat:first-child { border-top: 1px solid var(--gray3); }
+      .alumni-grid { grid-template-columns: 1fr 1fr; }
+      .chamado-cards { grid-template-columns: 1fr; }
+      .paulo-inner { grid-template-columns: 1fr; gap: 40px; }
+      .stats-brasil { grid-template-columns: 1fr; }
+      .perfis-grid { grid-template-columns: 1fr; }
+      .exclusivo-inner { grid-template-columns: 1fr; }
+      .formas { grid-template-columns: 1fr; }
+      .garantia-box { grid-template-columns: 1fr; gap: 28px; }
+      .pilar-header { grid-template-columns: 64px 1fr 20px; }
+      .pilar-text { padding-left: 84px; }
+      footer { flex-direction: column; gap: 20px; text-align: center; }
+      .hero-cta-area { flex-direction: column; align-items: flex-start; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <img class="nav-logo" src="assets/logos/DFN CHURCH_1.png" alt="DFN For The Church" />
+    <div class="nav-pill">Oferta Exclusiva For The Church</div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  HERO                                               -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="hero-badge r">
+          <div class="hero-badge-dot"></div>
+          <div class="hero-badge-text">Parceria exclusiva confirmada!</div>
+        </div>
+        <h1 class="h1 hero-title r d1">
+          APRENDA INGLÊS COM<br />
+          A MAIOR ESCOLA DE<br />
+          <span>INGLÊS PARA CRISTÃOS</span><br />
+          DO MUNDO.
+        </h1>
+        <p class="hero-sub r d2">
+          A DFN construiu um projeto de parceria com a sua igreja, para que você aprenda inglês com propósito — com um método criado do zero para cristãos e uma oferta que não existe em nenhum outro lugar.
+        </p>
+        <div class="hero-cta-area r d3">
+          <a href="https://chat.whatsapp.com/COLE-O-LINK-DO-GRUPO-AQUI" class="cta">Quero aprender inglês!</a>
+        </div>
+        <div class="hero-scroll r d4">
+          <div class="hero-scroll-bar"></div>
+          Role para conhecer
+        </div>
+      </div>
+    </div>
+    <img class="simbolo-deco" style="right:-80px;bottom:-80px;width:400px;" src="assets/logos/Simbolo com fundo preto.png" alt="" />
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  A REALIDADE DO INGLÊS NO BRASIL                    -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="realidade">
+    <div class="wrap">
+      <div class="tag r">A Realidade que Ninguém Conta</div>
+      <h2 class="h2 realidade-title r d1">
+        O BRASIL TEM MAIS<br />ESCOLAS DE INGLÊS<br />DO QUE QUALQUER<br />OUTRO PAÍS.<br /><em>E MESMO ASSIM.</em>
+      </h2>
+
+      <div class="stats-brasil r d2">
+        <div class="stat-brasil">
+          <div class="stat-brasil-num dim">95%</div>
+          <div class="stat-brasil-label">dos brasileiros não falam inglês — nenhuma palavra</div>
+        </div>
+        <div class="stat-brasil">
+          <div class="stat-brasil-num" style="color: var(--light);">5%</div>
+          <div class="stat-brasil-label">têm noções básicas — entendem alguma coisa, mas não conseguem se comunicar</div>
+        </div>
+        <div class="stat-brasil">
+          <div class="stat-brasil-num red">1%</div>
+          <div class="stat-brasil-label">é realmente fluente — compreendem 100% e conseguiriam até viver fora, se necessário</div>
+        </div>
+      </div>
+
+      <p class="realidade-body r d3">O problema não é falta de escolas e nem falta de esforço dos alunos. O problema é o <strong style="color:var(--white);">método</strong> — que ensina inglês com decoreba para passar em prova, não para usar na vida real.</p>
+
+      <div class="realidade-highlight r d4">
+        O cristão brasileiro que não fala inglês não está só <em>perdendo oportunidades</em>.<br />Está limitando o alcance do seu chamado.
+      </div>
+    </div>
+    <img class="simbolo-deco" style="right:-60px;top:50%;transform:translateY(-50%);width:360px;" src="assets/logos/Simbolo com fundo preto.png" alt="" />
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  O EXEMPLO DE PAULO                                 -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="paulo">
+    <div class="wrap">
+      <div style="max-width:680px;">
+        <p class="paulo-quote r">"Deus nunca chamou pessoas prontas. Ele sempre chamou pessoas <span class="orange">dispostas a se preparar.</span>"</p>
+        <div class="paulo-body r d1">
+          <p>Moisés, Gideão, os discípulos — nenhum deles começou pronto. Todos precisaram se preparar para viver o que Deus tinha planejado.</p>
+          <p>Paulo é o nosso maior exemplo. Ele conhecia a <strong>língua das nações da sua época</strong>. E foi exatamente isso que permitiu que o Evangelho chegasse a cidades, culturas e povos que nunca tinham ouvido falar de Cristo. Ele não foi apenas enviado — ele estava preparado para ir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  ONDE VOCÊ PODE CHEGAR                              -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="chamado">
+    <div class="wrap">
+      <div class="tag r">O Que o Inglês Possibilita</div>
+      <h2 class="chamado-title r d1">COM O INGLÊS,<br />NÃO HÁ<br />BARREIRAS.</h2>
+      <div class="chamado-cards r d2">
+        <div class="chamado-card">
+          <div class="chamado-card-num">01</div>
+          <div class="chamado-card-title">Nas Missões</div>
+          <p class="chamado-card-text">Você vai, chega e comunica. Sem intérprete, sem constrangimento, sem travar. Com autoridade e clareza — porque você se preparou para ir.</p>
+        </div>
+        <div class="chamado-card">
+          <div class="chamado-card-num">02</div>
+          <div class="chamado-card-title">No Conteúdo e Conhecimento</div>
+          <p class="chamado-card-text">As melhores pregações, os livros teológicos mais profundos, os recursos que mudam vida — você acessa diretamente, sem depender de legenda ou de alguém traduzir por você.</p>
+        </div>
+        <div class="chamado-card">
+          <div class="chamado-card-num">03</div>
+          <div class="chamado-card-title">Na Carreira Profissional</div>
+          <p class="chamado-card-text">A promoção que você perdeu. A reunião que você travou. O cliente internacional que ficou sem resposta. O inglês abre portas profissionais que nenhum certificado fecha.</p>
+        </div>
+        <div class="chamado-card">
+          <div class="chamado-card-num">04</div>
+          <div class="chamado-card-title">Fora do País</div>
+          <p class="chamado-card-text">O intercâmbio, a graduação fora, a moradia em outro país, o estudo no exterior — tudo isso começa a ser possível quando o idioma deixa de ser a barreira.</p>
+        </div>
+        <div class="chamado-card">
+          <div class="chamado-card-num">05</div>
+          <div class="chamado-card-title">No Ministério</div>
+          <p class="chamado-card-text">Liderar além das fronteiras. Conectar com igrejas do mundo todo. Pregar em qualquer continente. Representar Cristo com excelência onde quer que Ele te envie.</p>
+        </div>
+        <div class="chamado-card">
+          <div class="chamado-card-num">06</div>
+          <div class="chamado-card-title">Na Adoração</div>
+          <p class="chamado-card-text">Cantar e entender de verdade o que você canta. Entrar na presença de Deus através das músicas que o mundo inteiro canta — com profundidade, não com imitação fonética.</p>
+        </div>
+      </div>
+      <p class="chamado-quote r d3">Preparar-se com a língua das nações não é sobre status. É sobre ser útil onde Deus te enviar — sem nenhuma barreira no caminho.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  QUEM É A DFN                                       -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="autoridade">
+    <div class="wrap">
+      <div class="tag r">A Escola que Criou Esse Método</div>
+      <h2 class="h2 r d1">DESTRA FOR<br />THE NATIONS</h2>
+      <p class="lead r d2" style="max-width:640px;margin-top:24px;">
+        Somos uma escola de inglês para cristãos. Acreditamos que o inglês é a ferramenta que permite ao cristão cumprir o IDE — seja no ministério, no mercado de trabalho ou em qualquer lugar do mundo onde Deus o enviar.<br /><br />
+        Com o Método 12.2, o aprendizado acontece dentro da sua rotina cristã — usando o que você já tem intimidade no dia a dia: Bíblia, louvores, orações, pregações, devocionais... O inglês não compete com a sua vida com Deus. Ele cresce dentro dela.
+      </p>
+      <div class="stats-row r d3">
+        <div class="stat" style="padding-left:0;">
+          <span class="stat-num">20K+</span>
+          <span class="stat-lbl">Alunos preparados</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">78+</span>
+          <span class="stat-lbl">Países alcançados</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">3.000+</span>
+          <span class="stat-lbl">Igrejas representadas</span>
+        </div>
+      </div>
+
+      <div class="block-label r d3" style="margin-top:56px;">Algumas pessoas que já se prepararam com a DFN</div>
+      <div class="alumni-grid r d4">
+        <div class="alumni-card">
+          <img class="alumni-photo" src="assets/fotos parceiros/pastor gilmar santos.jpeg" alt="Pastor Gilmar Santos" />
+          <div class="alumni-info">
+            <div class="alumni-name">Pastor Gilmar Santos</div>
+            <div class="alumni-role">Pastor e Ex-Jogador de Futebol</div>
+          </div>
+        </div>
+        <div class="alumni-card">
+          <img class="alumni-photo" src="assets/fotos parceiros/nikolas ferreira.jpg" alt="Nikolas Ferreira" />
+          <div class="alumni-info">
+            <div class="alumni-name">Nikolas Ferreira</div>
+            <div class="alumni-role">Deputado Federal</div>
+          </div>
+        </div>
+        <div class="alumni-card">
+          <img class="alumni-photo" src="assets/fotos parceiros/pedro marin.jpeg" alt="Pedro Marin" />
+          <div class="alumni-info">
+            <div class="alumni-name">Pedro Marin</div>
+            <div class="alumni-role">Influenciador e Head de Influência The Chosen</div>
+          </div>
+        </div>
+        <div class="alumni-card">
+          <img class="alumni-photo" src="assets/fotos parceiros/helo karin.jpg" alt="Heloisa Karin" />
+          <div class="alumni-info">
+            <div class="alumni-name">Heloisa Karin</div>
+            <div class="alumni-role">Influenciadora e Escritora Cristã</div>
+          </div>
+        </div>
+        <div class="alumni-card">
+          <img class="alumni-photo" src="assets/fotos parceiros/michel eiras.jpg" alt="Michel Eiras" />
+          <div class="alumni-info">
+            <div class="alumni-name">Michel Eiras</div>
+            <div class="alumni-role">Influenciador Cristão</div>
+          </div>
+        </div>
+        <div class="alumni-card">
+          <img class="alumni-photo" src="assets/fotos parceiros/igor reis.jpeg" alt="Igor Reis" />
+          <div class="alumni-info">
+            <div class="alumni-name">Igor Reis</div>
+            <div class="alumni-role">Escritor e Influenciador Cristão</div>
+          </div>
+        </div>
+        <div class="alumni-card">
+          <img class="alumni-photo" src="assets/fotos parceiros/helo portilho.jpeg" alt="Helo Portilho" />
+          <div class="alumni-info">
+            <div class="alumni-name">Helo Portilho</div>
+            <div class="alumni-role">Nutricionista e Empresária</div>
+          </div>
+        </div>
+        <div class="alumni-card">
+          <img class="alumni-photo" src="assets/fotos parceiros/sarah evlen.jpeg" alt="Sarah Evlen" />
+          <div class="alumni-info">
+            <div class="alumni-name">Sarah Evlen</div>
+            <div class="alumni-role">Cantora</div>
+          </div>
+        </div>
+        <div class="alumni-card">
+          <img class="alumni-photo" src="assets/fotos parceiros/yza grillo.jpeg" alt="Yza Grillo" />
+          <div class="alumni-info">
+            <div class="alumni-name">Yza Grillo</div>
+            <div class="alumni-role">Cantora</div>
+          </div>
+        </div>
+        <div class="alumni-card">
+          <img class="alumni-photo" src="assets/fotos parceiros/paulo vitor.jpg" alt="Paulo Vitor" />
+          <div class="alumni-info">
+            <div class="alumni-name">Paulo Vitor</div>
+            <div class="alumni-role">Humorista</div>
+          </div>
+        </div>
+        <div class="alumni-card">
+          <img class="alumni-photo" src="assets/fotos parceiros/Paulo Zamparo.jpg" alt="Paulo Zamparo" />
+          <div class="alumni-info">
+            <div class="alumni-name">Paulo Zamparo</div>
+            <div class="alumni-role">Humorista</div>
+          </div>
+        </div>
+        <div class="alumni-card">
+          <img class="alumni-photo" src="assets/fotos parceiros/dra fran wiczneski.jpeg" alt="Dra. Fran Wiczneski" />
+          <div class="alumni-info">
+            <div class="alumni-name">Dra. Fran Wiczneski</div>
+            <div class="alumni-role">Médica e Influenciadora Cristã</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonials-stack r d5">
+        <div class="testimonial">
+          <p class="testimonial-text">"Antes de aprender inglês, me sentia bem frustrado. Sabia que era importante, mas não tinha confiança nenhuma. Agora, é outra história! Tive a chance de me comunicar com gente do mundo todo. Foi surreal ver como todos ali, com línguas nativas diferentes, conseguiam se conectar através do inglês."</p>
+          <div class="testimonial-by">João Alfredo Maciel — Florianópolis/SC</div>
+        </div>
+        <div class="testimonial">
+          <p class="testimonial-text">"Confesso que antes sentia uma certa frustração, pois havia dedicado mais de cinco anos a estudar inglês em escolas convencionais, mas não conseguia me comunicar. Hoje, tenho amigos no exterior com quem falo diariamente, sejam eles falantes nativos ou não."</p>
+          <div class="testimonial-by">Isabela Crispim — Uberaba/MG</div>
+        </div>
+        <div class="testimonial">
+          <p class="testimonial-text">"Isso é mais que aula realmente! É o despertar da chama do nosso chamado. Eu creio que eu e todos os alunos recebemos um privilégio de acessar esse conteúdo. Estou impactada!"</p>
+          <div class="testimonial-by">Thayna Monteiro — Rio de Janeiro/RJ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  JORNADA DOS CURSOS                                 -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="jornada">
+    <div class="wrap">
+      <div class="tag r">A Trilha de Aprendizado</div>
+      <h2 class="h2 r d1">DE ZERO À<br />FLUÊNCIA,<br />UMA TRILHA<br />COMPLETA.</h2>
+      <p class="lead r d2" style="max-width:560px;margin-top:24px;">O Combo da Fluência funciona como uma jornada estruturada em três fases. Cada fase tem seu papel — e juntas, elas levam qualquer cristão à fluência.</p>
+
+      <!-- Trail visual -->
+      <div class="curso-trail r d3">
+        <div class="trail-node"><span class="trail-stage dim">Zero</span></div>
+        <div class="trail-line"></div><span class="trail-arrow">→</span><div class="trail-line"></div>
+        <div class="trail-node"><span class="trail-stage active">Fundação</span></div>
+        <div class="trail-line"></div><span class="trail-arrow">→</span><div class="trail-line"></div>
+        <div class="trail-node"><span class="trail-stage active">Aceleração</span></div>
+        <div class="trail-line"></div><span class="trail-arrow">→</span><div class="trail-line"></div>
+        <div class="trail-node"><span class="trail-stage active">Prática</span></div>
+        <div class="trail-line"></div><span class="trail-arrow">→</span><div class="trail-line"></div>
+        <div class="trail-node"><span class="trail-stage destination">Fluência</span></div>
+      </div>
+
+      <div class="block-label r d3">Fundação — A base de tudo</div>
+    </div>
+
+    <!-- INGLÊS 12.2 -->
+    <div style="padding: 0 48px;">
+      <div class="curso-hero-card r d4" style="max-width:960px;margin:0 auto;">
+        <div class="curso-hero-inner">
+          <div class="curso-cover-area" style="background: linear-gradient(155deg, #0E0800 0%, #1C0F00 100%);">
+            <span class="cover-fase-pill">Fundação</span>
+            <span class="cover-watermark">12.2</span>
+            <img class="cover-img" src="assets/logos/capa 12.2 (2).png" alt="Inglês 12.2" />
+            <div class="cover-overlay" style="background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.08) 100%);"></div>
+          </div>
+          <div class="curso-info">
+            <div class="curso-info-fase">Fundação — Curso Principal</div>
+            <h3 class="curso-info-name">Inglês 12.2</h3>
+            <p class="curso-info-desc">A espinha dorsal do Combo da Fluência. 4 capítulos, 32 circuitos de aprendizado com 8 formatos de aula — do A1 até a fluência. Inclui nivelamento, Protocolo All Out e certificação.</p>
+            <div class="curso-pills">
+              <span class="curso-pill">Core Class</span>
+              <span class="curso-pill">Word World</span>
+              <span class="curso-pill">Speak Up</span>
+              <span class="curso-pill">R12:2</span>
+              <span class="curso-pill">Toolbox</span>
+              <span class="curso-pill">Mirror</span>
+              <span class="curso-pill">Journal Class</span>
+              <span class="curso-pill">B-Side</span>
+            </div>
+            <a class="trailer-btn" href="https://www.youtube.com/watch?v=x2brptW-H4A" target="_blank" rel="noopener">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><polygon points="2,1 11,6 2,11"/></svg>
+              Assistir Trailer
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACELERAÇÃO -->
+    <div class="wrap" style="margin-top:48px;">
+      <div class="block-label r d4">Aceleração — Aprenda com o que você já ama</div>
+    </div>
+
+    <div style="padding: 0 48px;">
+      <div class="cursos-aceleracao-grid r d4" style="max-width:960px;margin:0 auto;">
+
+        <div class="curso-card">
+          <div class="curso-cover-area" style="background: #060c1c;">
+            <img class="cover-img" src="assets/logos/capa bible.png" alt="Bible" />
+            <div class="cover-overlay" style="background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.08) 100%);"></div>
+            <span class="cover-fase-pill" style="position:relative;z-index:2;">Aceleração</span>
+          </div>
+          <div class="curso-card-body">
+            <div class="curso-card-fase">Aceleração</div>
+            <h3 class="curso-card-name">Bible</h3>
+            <p class="curso-card-desc">Inglês através da Bíblia e da literatura cristã. Seu momento com Deus vira aprendizado — devocionais, estudo bíblico e Book Club 100% em inglês.</p>
+            <a class="trailer-btn" href="https://www.youtube.com/watch?v=tbPx2cqCFfU" target="_blank" rel="noopener" style="margin-top:16px;">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><polygon points="2,1 11,6 2,11"/></svg>
+              Assistir Trailer
+            </a>
+          </div>
+        </div>
+
+        <div class="curso-card">
+          <div class="curso-cover-area" style="background: #0a0a0a;">
+            <img class="cover-img" src="assets/logos/capa praise.png" alt="Praise" />
+            <div class="cover-overlay" style="background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.08) 100%);"></div>
+            <span class="cover-fase-pill" style="position:relative;z-index:2;">Aceleração</span>
+          </div>
+          <div class="curso-card-body">
+            <div class="curso-card-fase">Aceleração</div>
+            <h3 class="curso-card-name">Praise</h3>
+            <p class="curso-card-desc">O louvor que você já ouve vira ferramenta real. Entenda de verdade o que você canta — Worship, Pop, Rock, Indie e Rap cristão.</p>
+            <a class="trailer-btn" href="https://www.youtube.com/watch?v=tbPx2cqCFfU" target="_blank" rel="noopener" style="margin-top:16px;">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><polygon points="2,1 11,6 2,11"/></svg>
+              Assistir Trailer
+            </a>
+          </div>
+        </div>
+
+        <div class="curso-card">
+          <div class="curso-cover-area" style="background: #c0c8d0;">
+            <img class="cover-img" src="assets/logos/capa pray.png" alt="Pray" />
+            <div class="cover-overlay" style="background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.3) 100%);"></div>
+            <span class="cover-fase-pill" style="position:relative;z-index:2;">Aceleração</span>
+          </div>
+          <div class="curso-card-body">
+            <div class="curso-card-fase">Aceleração</div>
+            <h3 class="curso-card-name">Pray</h3>
+            <p class="curso-card-desc">Inglês pela oração — dos fundamentos à prática guiada 100% em inglês. Para orar com profundidade, não só decora frases.</p>
+            <a class="trailer-btn" href="https://www.youtube.com/watch?v=tbPx2cqCFfU" target="_blank" rel="noopener" style="margin-top:16px;">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><polygon points="2,1 11,6 2,11"/></svg>
+              Assistir Trailer
+            </a>
+          </div>
+        </div>
+
+        <div class="curso-card">
+          <div class="curso-cover-area" style="background: #1a1208;">
+            <img class="cover-img" src="assets/logos/Capa Preach.png" alt="Preach" />
+            <div class="cover-overlay" style="background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 100%);"></div>
+            <span class="cover-fase-pill" style="position:relative;z-index:2;">Aceleração</span>
+          </div>
+          <div class="curso-card-body">
+            <div class="curso-card-fase">Aceleração</div>
+            <h3 class="curso-card-name">Preach</h3>
+            <p class="curso-card-desc">Inglês com pregações de Billy Graham, Bonnke e outros. Para quem quer pregar com autoridade em qualquer continente.</p>
+            <a class="trailer-btn" href="https://www.youtube.com/watch?v=tbPx2cqCFfU" target="_blank" rel="noopener" style="margin-top:16px;">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><polygon points="2,1 11,6 2,11"/></svg>
+              Assistir Trailer
+            </a>
+          </div>
+        </div>
+
+        <div class="curso-card">
+          <div class="curso-cover-area" style="background: #080808;">
+            <img class="cover-img" src="assets/logos/Capa Watch It.png" alt="Watch It" />
+            <div class="cover-overlay" style="background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.08) 100%);"></div>
+            <span class="cover-fase-pill" style="position:relative;z-index:2;">Aceleração</span>
+          </div>
+          <div class="curso-card-body">
+            <div class="curso-card-fase">Aceleração</div>
+            <h3 class="curso-card-name">Watch It</h3>
+            <p class="curso-card-desc">Filmes e séries cristãs viram estudo real. Listening, shadowing e análise de diálogos — o que você já assiste vira fluência.</p>
+            <a class="trailer-btn" href="https://www.youtube.com/watch?v=tbPx2cqCFfU" target="_blank" rel="noopener" style="margin-top:16px;">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><polygon points="2,1 11,6 2,11"/></svg>
+              Assistir Trailer
+            </a>
+          </div>
+        </div>
+
+        <div class="curso-card">
+          <div class="curso-cover-area" style="background: #0a0e02;">
+            <img class="cover-img" src="assets/logos/capa dfn up.png" alt="DFN UP" />
+            <div class="cover-overlay" style="background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.08) 100%);"></div>
+            <span class="cover-fase-pill" style="position:relative;z-index:2;">Aceleração</span>
+          </div>
+          <div class="curso-card-body">
+            <div class="curso-card-fase">Aceleração</div>
+            <h3 class="curso-card-name">DFN UP</h3>
+            <p class="curso-card-desc">Inglês para crescimento profissional. Vocabulário, comunicação e postura para quem quer avançar na carreira sem perder o alinhamento com o chamado.</p>
+            <a class="trailer-btn" href="https://www.youtube.com/watch?v=CtysWn1l1xI" target="_blank" rel="noopener" style="margin-top:16px;">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><polygon points="2,1 11,6 2,11"/></svg>
+              Assistir Trailer
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PRÁTICA -->
+    <div class="wrap" style="margin-top:48px;">
+      <div class="block-label r d5">Prática — Sustentação da Jornada</div>
+    </div>
+
+    <div style="padding: 0 48px;">
+      <div class="cursos-pratica-grid r d5" style="max-width:960px;margin:0 auto;">
+        <div class="pratica-card">
+          <div class="pratica-card-fase">Prática</div>
+          <div class="pratica-card-name">Comunidade LMC</div>
+          <p class="pratica-card-desc">Onde os alunos praticam, trocam experiências e caminham juntos. Encontros ao vivo, conversação em grupo e devocionais compartilhados.</p>
+        </div>
+        <div class="pratica-card">
+          <div class="pratica-card-fase">Prática</div>
+          <div class="pratica-card-name">Devocionais</div>
+          <p class="pratica-card-desc">+20 devocionais bilíngues. Transforma o seu momento com Deus em aprendizado. Linhas Gerais, LIGHT e SALT.</p>
+        </div>
+        <div class="pratica-card">
+          <div class="pratica-card-fase">Prática</div>
+          <div class="pratica-card-name">E-books</div>
+          <p class="pratica-card-desc">14 e-books cobrindo gramática, vocabulário, conversação, inglês para redes sociais, memorização de versículos e mais.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  PARA QUEM É ESSE TREINAMENTO                       -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="perfis">
+    <div class="wrap">
+      <div class="tag r">Para Quem É</div>
+      <h2 class="h2 r d1">ISSO É<br />PARA VOCÊ!</h2>
+      <p class="lead r d2" style="max-width:540px;margin-top:24px;">O Combo da Fluência não é só para missionários. Não é denominacional. É para o <em>cristão que entende que o inglês é uma ferramenta</em> para o chamado que Deus colocou no coração.</p>
+
+      <div class="perfis-grid r d3">
+
+        <div class="perfil-card destaque">
+          <div class="perfil-tipo">Nações</div>
+          <div class="perfil-title">O Missionário em Potencial</div>
+          <p class="perfil-dor">"Deus me chamou para as nações, mas o inglês ainda é a barreira."</p>
+        </div>
+
+        <div class="perfil-card">
+          <div class="perfil-tipo">Ministério</div>
+          <div class="perfil-title">O Pastor e o Líder</div>
+          <p class="perfil-dor">"Acesso conteúdo teológico só com legenda. Quero pregar além das fronteiras e me conectar com mais lideranças."</p>
+        </div>
+
+        <div class="perfil-card">
+          <div class="perfil-tipo">Profissão</div>
+          <div class="perfil-title">O Profissional Cristão</div>
+          <p class="perfil-dor">"Já perdi oportunidade por causa do inglês e não quero correr esse risco mais."</p>
+        </div>
+
+        <div class="perfil-card">
+          <div class="perfil-tipo">Adoração</div>
+          <div class="perfil-title">O Jovem que Ama Música e Conteúdo</div>
+          <p class="perfil-dor">"Amo louvar, mas não consigo entender o que estou ouvindo ou cantando."</p>
+        </div>
+
+        <div class="perfil-card">
+          <div class="perfil-tipo">Conhecimento</div>
+          <div class="perfil-title">Quem Quer Estudar ou Morar Fora</div>
+          <p class="perfil-dor">"Tenho planos de morar fora ou estudar fora, mas o inglês é o gargalo real."</p>
+        </div>
+
+        <div class="perfil-card">
+          <div class="perfil-tipo">Recomeço</div>
+          <div class="perfil-title">Tentou e tentou aprender, mas não conseguiu</div>
+          <p class="perfil-dor">"Já tentei escola, app, YouTube, mas nunca avancei de verdade."</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  O QUE VOCÊ RECEBE                                  -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="entregaveis">
+    <div class="wrap">
+      <div class="tag r">O que Está Incluso</div>
+      <h2 class="h2 r d1">TUDO QUE<br />VOCÊ PRECISA<br />PARA IR DO ZERO<br />À FLUÊNCIA.</h2>
+      <p class="entregavel-intro r d2">Um ecossistema completo em um único acesso. Mais de 200 horas de conteúdo, comunidade ativa, encontros ao vivo e um método que funciona de verdade para cristãos.</p>
+
+      <div class="block-label r d2">Acesso completo ao Combo da Fluência</div>
+      <ul class="items-list r d3">
+        <li>
+          <div class="item-icon"><svg viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,3"></polyline></svg></div>
+          <div>
+            <span class="item-title">Inglês 12.2 — O Curso Principal</span>
+            <span class="item-sub">4 capítulos, 32 circuitos de aprendizado, do A1 à fluência. Com nivelamento, Protocolo All Out e certificação de conclusão.</span>
+          </div>
+        </li>
+        <li>
+          <div class="item-icon"><svg viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,3"></polyline></svg></div>
+          <div>
+            <span class="item-title">5 Treinamentos Temáticos Completos</span>
+            <span class="item-sub">Bible, Praise, Pray, Preach e Watch It — inglês pelo que você já ama. Cada treinamento com 7 a 8 módulos de imersão.</span>
+          </div>
+        </li>
+        <li>
+          <div class="item-icon"><svg viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,3"></polyline></svg></div>
+          <div>
+            <span class="item-title">Tutor DFN — Prática com Inteligência Artificial</span>
+            <span class="item-sub">Tutor exclusivo para praticar inglês a qualquer hora, de qualquer lugar, direto no WhatsApp. Disponível 24h.</span>
+          </div>
+        </li>
+        <li>
+          <div class="item-icon"><svg viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,3"></polyline></svg></div>
+          <div>
+            <span class="item-title">Encontros Ao Vivo Semanais</span>
+            <span class="item-sub">Aulas de tira-dúvidas, conversação e culto TGM — toda semana. Para praticar e permanecer em comunidade.</span>
+          </div>
+        </li>
+        <li>
+          <div class="item-icon"><svg viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,3"></polyline></svg></div>
+          <div>
+            <span class="item-title">Aula Mensal Exclusiva For The Church</span>
+            <span class="item-sub">Aula ao vivo mensal com apenas os alunos da sua turma (10–20 pessoas) — disponível exclusivamente nessa oferta. Não existe no plano padrão.</span>
+          </div>
+        </li>
+        <li>
+          <div class="item-icon"><svg viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,3"></polyline></svg></div>
+          <div>
+            <span class="item-title">Comunidade LMC</span>
+            <span class="item-sub">O lugar onde alunos praticam, crescem e caminham juntos. Encontros ao vivo, conversação em grupo e devocionais compartilhados.</span>
+          </div>
+        </li>
+        <li>
+          <div class="item-icon"><svg viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,3"></polyline></svg></div>
+          <div>
+            <span class="item-title">Devocionais Bilíngues + E-books</span>
+            <span class="item-sub">Materiais que integram a sua vida com Deus ao aprendizado. Gramática, vocabulário, conversação, versículos e mais.</span>
+          </div>
+        </li>
+        <li>
+          <div class="item-icon"><svg viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,3"></polyline></svg></div>
+          <div>
+            <span class="item-title">9 DFN UPs — Bônus Exclusivos</span>
+            <span class="item-sub">Phrasal Verbs, Collocations, Business English, Let's Travel, Fala de Nativo, Inglês do Futuro (IA) e mais — conteúdo que escolas tradicionais não ensinam.</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="badges-row r d4">
+        <div class="badge">+200h de conteúdo</div>
+        <div class="badge">+400 aulas em vídeo</div>
+        <div class="badge">App exclusivo</div>
+        <div class="badge">Certificado de conclusão</div>
+        <div class="badge">Acesso em qualquer dispositivo</div>
+        <div class="badge">Garantia dupla</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  OFERTA EXCLUSIVA                                   -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="exclusivo">
+    <div class="wrap">
+      <div class="tag r">Por Que Essa Oferta é Diferente</div>
+      <h2 class="h2 r d1">UM VALOR<br />EXCLUSIVO<br />PARA VOCÊ.</h2>
+      <p class="lead r d2" style="max-width:560px;margin-top:24px;">Essa oferta não está disponível ao público. Não está em nenhum anúncio, nenhum canal da DFN, nenhum site. É exclusiva para a sua igreja.</p>
+
+      <div class="exclusivo-inner r d3">
+        <div class="exclusivo-col">
+          <span class="exclusivo-col-label">No mercado</span>
+          <ul class="exclusivo-col-items">
+            <li><span style="font-size:15px;flex-shrink:0;">❌</span>Preço público do Combo da Fluência</li>
+            <li><span style="font-size:15px;flex-shrink:0;">❌</span>Sem turma exclusiva da sua congregação</li>
+            <li><span style="font-size:15px;flex-shrink:0;">❌</span>Sem aula mensal com a sua turma</li>
+            <li><span style="font-size:15px;flex-shrink:0;">❌</span>Disponível para qualquer pessoa</li>
+          </ul>
+        </div>
+        <div class="exclusivo-col highlight">
+          <span class="exclusivo-col-label">For The Church</span>
+          <ul class="exclusivo-col-items">
+            <li><span style="font-size:15px;flex-shrink:0;">✅</span>Oferta exclusiva — não está disponível ao público</li>
+            <li><span style="font-size:15px;flex-shrink:0;">✅</span>Turmas exclusivas de 10–20 pessoas com membros da sua igreja</li>
+            <li><span style="font-size:15px;flex-shrink:0;">✅</span>Aula mensal exclusiva com a sua turma</li>
+            <li><span style="font-size:15px;flex-shrink:0;">✅</span>Somente para quem pertence a essa comunidade</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  INVESTIMENTO                                       -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="investimento">
+    <div class="wrap">
+      <div class="tag r">Investimento</div>
+      <h2 class="h2 r d1">O QUE VOCÊ<br />PAGA PELA<br />SUA PREPARAÇÃO.</h2>
+      <div class="ancora-table r d2">
+        <div class="ancora-label">O que você está recebendo — valor de mercado</div>
+        <div class="ancora-rows">
+          <div class="ancora-row">
+            <span class="ancora-item">Combo da Fluência — Inglês 12.2 + 5 Treinamentos Temáticos + DFN UPs</span>
+            <span class="ancora-valor">R$ 2.497</span>
+          </div>
+          <div class="ancora-row">
+            <span class="ancora-item">Tutor DFN — Prática com IA</span>
+            <span class="ancora-valor">R$ 597</span>
+          </div>
+          <div class="ancora-row">
+            <span class="ancora-item">Encontros Ao Vivo Semanais</span>
+            <span class="ancora-valor">R$ 397</span>
+          </div>
+          <div class="ancora-row">
+            <span class="ancora-item">Aula Mensal Exclusiva For The Church</span>
+            <span class="ancora-valor ancora-excl">Exclusivo</span>
+          </div>
+          <div class="ancora-row ancora-total">
+            <span class="ancora-item">Valor total</span>
+            <span class="ancora-valor">R$ 3.491+</span>
+          </div>
+        </div>
+      </div>
+      <div class="preco-card r d3">
+        <div class="preco-de">Valor de mercado</div>
+        <div class="preco-riscado">R$ 3.491,00</div>
+        <div class="preco-por">Oferta exclusiva For The Church</div>
+        <div class="preco-valor">R$ 1.997</div>
+        <div class="preco-per">por ano — acesso completo a todos os produtos</div>
+        <div class="economia">Economia de R$ 1.494</div>
+      </div>
+      <div class="formas r d4">
+        <div class="forma">
+          <div class="forma-lbl">À vista</div>
+          <div class="forma-val">R$ 1.997</div>
+          <div class="forma-sub">Pagamento único anual</div>
+        </div>
+        <div class="forma">
+          <div class="forma-lbl">12 vezes</div>
+          <div class="forma-val">R$ 199<span style="font-size:22px;font-weight:400;">,70</span></div>
+          <div class="forma-sub">Parcelamento no Cartão de Crédito</div>
+        </div>
+        <div class="forma">
+          <div class="forma-lbl">Recorrente</div>
+          <div class="forma-val">R$ 219<span style="font-size:22px;font-weight:400;">,70</span></div>
+          <div class="forma-sub">Por mês — No Cartão de Crédito ou Boleto</div>
+        </div>
+      </div>
+
+      <div class="garantia-box r d5">
+        <div class="garantia-item">
+          <div class="garantia-badge">7<br />DIAS</div>
+          <div>
+            <div class="garantia-title">Garantia de Satisfação</div>
+            <p class="garantia-desc">Se em até 7 dias achar que o Combo não é para você, devolvemos 100% do seu investimento. Sem perguntas. Sem burocracia.</p>
+          </div>
+        </div>
+        <div class="garantia-item">
+          <div class="garantia-badge">MÉ<br />TODO</div>
+          <div>
+            <div class="garantia-title">Garantia de Resultado</div>
+            <p class="garantia-desc">Se ao final do Combo, tendo aplicado o método e comprovando as atividades, você não atingir a fluência — devolvemos seu dinheiro com juros.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 52px;" class="r d5">
+        <a href="https://chat.whatsapp.com/COLE-O-LINK-DO-GRUPO-AQUI" class="cta">Quero Aprender Inglês com Propósito</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  FECHAMENTO                                         -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="fechamento">
+    <div class="wrap">
+      <div class="tag r">O Próximo Passo é Seu</div>
+      <h2 class="h2 fechamento-title r d1">
+        AGORA ESTÁ<br />NAS SUAS<br /><span>MÃOS.</span>
+      </h2>
+      <p class="fechamento-sub r d2">
+        Sua Igreja garantiu esse acesso para você. O método está pronto. A comunidade está esperando. O único passo que falta é o seu.
+      </p>
+      <div class="r d3" style="display:flex;flex-direction:column;gap:16px;max-width:480px;">
+        <p style="font-size:17px;font-weight:300;color:var(--light);line-height:1.75;">Deus não chama pessoas prontas. Ele chama pessoas dispostas a se preparar. A preparação começa agora.</p>
+        <a href="https://chat.whatsapp.com/COLE-O-LINK-DO-GRUPO-AQUI" class="cta" style="align-self:flex-start;">Quero conhecer mais</a>
+        <p style="font-size:13px;font-weight:300;color:var(--muted);line-height:1.65;">Clique no botão e entre no grupo exclusivo para entender melhor como você pode fazer parte.</p>
+      </div>
+    </div>
+    <img class="simbolo-deco" style="right:-80px;bottom:-80px;width:440px;" src="assets/logos/Simbolo com fundo preto.png" alt="" />
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <img class="footer-logo" src="assets/logos/DFN CHURCH_1.png" alt="DFN For The Church" />
+    <div class="footer-tagline">Inglês para cristãos — inglês pra quem nasceu pra ir</div>
+  </footer>
+
+  <script>
+    /* ─────────────────────────────────────────────────── */
+    /*  LINK DO GRUPO DE WHATSAPP                          */
+    /*  Crie o grupo, copie o link de convite e cole aqui  */
+    /* ─────────────────────────────────────────────────── */
+    const GRUPO_WHATSAPP = 'https://chat.whatsapp.com/COLE-O-LINK-DO-GRUPO-AQUI';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('a.cta, a.cta-ghost[href*="wa.me"], a[href*="wa.me"]').forEach(el => {
+        el.href = GRUPO_WHATSAPP;
+      });
+    });
+
+    /* ─── SCROLL REVEAL ──────────────────────────────── */
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }),
+      { threshold: 0.1, rootMargin: '0px 0px -48px 0px' }
+    );
+    document.querySelectorAll('.r').forEach(el => observer.observe(el));
+
+    /* ─── PILARES ACCORDION (só 1 aberto por vez) ────── */
+    function togglePilar(el) {
+      const body = el.querySelector('.pilar-body');
+      const isOpen = el.classList.contains('open');
+      document.querySelectorAll('.pilar').forEach(p => {
+        p.classList.remove('open');
+        p.querySelector('.pilar-body').style.maxHeight = '0';
+      });
+      if (!isOpen) {
+        el.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    }
+  </script>
+
+</body>
+</html>
